@@ -1,3 +1,30 @@
+## Start Kafka (Mac - Homebrew)
+
+For Kafka installed via Homebrew (Kafka 4.x), start the broker using:
+
+```bash
+kafka-server-start $(brew --prefix)/etc/kafka/server.properties
+```
+
+To view all available configuration files:
+
+```bash
+ls $(brew --prefix)/etc/kafka
+```
+
+Example output:
+
+```
+broker.properties
+controller.properties
+producer.properties
+consumer.properties
+server.properties
+...
+```
+
+> **Note:** Depending on the Kafka version and installation method, configuration file locations may differ. Some installations use `kraft/server.properties`, while newer Homebrew installations expose `server.properties`, `broker.properties`, and `controller.properties` directly under the `etc/kafka` directory.
+
 # Kafka Commands
 
 The base command for all examples below is:
@@ -44,6 +71,34 @@ Remove a topic and all its associated data.
 
 ```bash
 kafka-topics --bootstrap-server localhost:9092 --delete --topic my_topic
+```
+
+## 6. Produce messages
+```bash
+kafka-console-producer --bootstrap-server localhost:9092 --topic my_topic
+```
+
+## 7. Consume messages
+```bash
+kafka-console-consumer \
+  --bootstrap-server localhost:9092 \
+  --topic my_topic \
+  --from-beginning
+```
+
+## 8. Check consumer groups
+```bash
+kafka-consumer-groups \
+  --bootstrap-server localhost:9092 \
+  --list
+```
+
+## 9. Describe a consumer group
+```bash
+kafka-consumer-groups \
+  --bootstrap-server localhost:9092 \
+  --describe \
+  --group my-group
 ```
 
 ## Summary Table: Common Flags
